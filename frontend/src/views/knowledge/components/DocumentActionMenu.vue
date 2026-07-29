@@ -23,6 +23,7 @@ const emit = defineEmits<{
   (e: 'cancel-parse'): void;
   (e: 'move'): void;
   (e: 'batch-manage'): void;
+  (e: 'metadata'): void;
   (e: 'delete'): void;
 }>();
 
@@ -90,6 +91,12 @@ const fileName = computed(() => props.item.file_name || props.item.title || prop
   <div v-if="canMutateKnowledge" class="doc-action-menu-item" @click.stop="emit('batch-manage')">
     <t-icon class="icon" name="queue" />
     <span>{{ $t('menu.batchManage') }}</span>
+  </div>
+
+  <!-- 元数据 -->
+  <div class="doc-action-menu-item" @click.stop="emit('metadata')">
+    <t-icon class="icon" name="info-circle" />
+    <span>{{ $t('knowledgeBase.metadata') }}</span>
   </div>
 
   <!-- 删除文档 -->
